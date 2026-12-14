@@ -1,9 +1,11 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const inputDir = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-const text = readFileSync(join(inputDir, 'case.in'), 'latin1');
+// /input holds the test's one file, named after the case id
+const inputName = readdirSync(inputDir)[0];
+const text = readFileSync(join(inputDir, inputName), 'latin1');
 
 // open-addressing table: keys/ends are word offsets in `text` (ends === 0: empty)
 let cap = 1 << 10;
