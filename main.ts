@@ -123,4 +123,5 @@ if (slots.length <= 10) {
 }
 
 const lines = top.map((s) => `${text.slice(keys[s], ends[s])} ${cnts[s]}`);
-writeFileSync(join(outputDir, 'case.out'), lines.length ? lines.join('\n') + '\n' : '');
+const outName = inputName.replace(/\.in$/, '.out');
+writeFileSync(join(outputDir, outName), lines.length ? lines.join('\n') + '\n' : '');
